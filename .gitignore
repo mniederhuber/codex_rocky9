@@ -1,0 +1,5 @@
+.codex/
+*.sif
+*.tar
+codex-*.out
+.DS_Store
