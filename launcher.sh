@@ -66,7 +66,7 @@ fi
 
 bind_args=(
     --bind "$PROJECT:/workspace:$project_bind_mode"
-    --bind "$PROJECT/codex-output:/workspace/codex-work:rw"
+    --bind "$PROJECT/codex-work:/workspace/codex-work:rw"
     --bind "$PROJECT/.codex:/codex-config"
 )
 for software_dir in "${SOFTWARE_DIRS[@]}"; do
@@ -94,10 +94,15 @@ if [[ -n "$PYTHON_VENV" ]]; then
     export APPTAINERENV_PATH="${PYTHON_VENV}/bin:${APPTAINERENV_PATH}"
 fi
 
-apptainer shell \
+# --containall gives this invocation private, ephemeral /tmp and /var/tmp
+# and a minimal /dev. Explicit project/software/data binds still apply.
+# also isolates processes, --cleanenv removes all host environment variables.
+apptainer exec \
+    --containall\
     --cleanenv \
     --no-home \
     --no-mount cwd \
     "${bind_args[@]}" \
     --pwd /workspace \
-    "$CONTAINER"
+    "$CONTAINER" \
+    codex --no-daemon
