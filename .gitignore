@@ -1,5 +1,7 @@
 .codex/
+.env
 *.sif
 *.tar
 codex-*.out
 .DS_Store
+codex-work

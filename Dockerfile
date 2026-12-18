@@ -32,7 +32,6 @@ RUN dnf install -y --setopt=install_weak_deps=False \
         libtiff \
         libtirpc \
         openblas-serial \
-        openssh-clients \
         procps-ng \
         ripgrep \
         sed \

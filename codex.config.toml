@@ -1,0 +1,22 @@
+model = "gpt-6.1-sol"
+model_provider = "azure"
+model_reasoning_effort = "low"
+
+default_permissions = "hpc-workspace"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+
+[model_providers.azure]
+name = "Azure OpenAI"
+base_url = "${CODEX_BASE_URL}"
+env_key = "CODEX_API_KEY"
+wire_api = "responses"
+
+[permissions.hpc-workspace.filesystem]
+":root" = "deny"
+":minimal" = "read"
+"/workspace" = "read"
+"/opt/codex" = "read"
+"/workspace/codex-work" = "write"
+"/tmp" = "write"
+"/var/tmp" = "write"
