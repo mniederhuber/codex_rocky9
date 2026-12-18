@@ -27,8 +27,10 @@ esac
 [[ -f "$CONTAINER" ]] || { echo "Missing image: $CONTAINER" >&2; exit 1; }
 [[ -d "$PROJECT" ]] || { echo "Missing project: $PROJECT" >&2; exit 1; }
 [[ -r "$PROJECT/.env" ]] || { echo "Missing $PROJECT/.env (see .env.example)" >&2; exit 1; }
-[[ -r "$PROJECT/codex.config.toml" ]] || { echo "Missing $PROJECT/codex.config.toml" >&2; exit 1; }
-
+[[ -r "$SCRIPT_DIR/codex.config.toml" ]] || {
+    echo "Missing $SCRIPT_DIR/codex.config.toml" >&2
+    exit 1
+}
 if [[ -n "$PYTHON_USER_BASE" && -n "$PYTHON_VENV" ]]; then
     echo "Choose PYTHON_USER_BASE or PYTHON_VENV, not both." >&2
     exit 1
@@ -70,8 +72,9 @@ set -a; source "$PROJECT/.env"; set +a
 
 # Rebuild the Codex config on every launch, so edits made inside the container never persist.
 command -v envsubst >/dev/null || { echo "envsubst not found (gettext)" >&2; exit 1; }
-envsubst '${CODEX_BASE_URL}' < "$PROJECT/codex.config.toml" > "$PROJECT/.codex/config.toml"
-
+envsubst '${CODEX_BASE_URL}' \
+    < "$SCRIPT_DIR/codex.config.toml" \
+    > "$PROJECT/.codex/config.toml"
 cd "$PROJECT"
 
 export APPTAINERENV_CODEX_HOME="/workspace/.codex"
